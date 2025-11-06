@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${pageTitle}">Nuevo Curso</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        footer {
+            background-color: #212529;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            width: 100%;
+        }
+
+        .container {
+            max-width: 600px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <div th:replace="fragments/header :: header"></div>
+
+    <!-- Contenido principal -->
+    <main class="container mt-5">
+        <h2 class="mb-4 text-center" th:text="${pageTitle}">Nuevo Curso</h2>
+
+        <form th:action="@{/cursos/guardar}" th:object="${curso}" method="post"
+              class="shadow p-4 bg-white rounded">
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre del Curso</label>
+                <input th:field="*{nombre}" type="text" class="form-control" id="nombre"
+                       placeholder="Ingrese el nombre del curso" required />
+            </div>
+
+            <div class="mb-3">
+                <label for="creditos" class="form-label">Créditos</label>
+                <input th:field="*{creditos}" type="number" class="form-control" id="creditos"
+                       placeholder="Ingrese créditos" required />
+            </div>
+
+            <div class="mb-3">
+                <label for="unidades" class="form-label">Unidades</label>
+                <input th:field="*{unidades}" type="number" class="form-control" id="unidades"
+                       placeholder="Ingrese unidades" required />
+            </div>
+
+            <div class="mb-4">
+                <label for="licenciatura" class="form-label">Licenciatura</label>
+                <select th:field="*{licenciatura.id}" class="form-select" id="licenciatura" required>
+                    <option value="">-- Seleccione una licenciatura --</option>
+                    <option th:each="lic : ${licenciaturas}" th:value="${lic.id}" th:text="${lic.nombre}"></option>
+                </select>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary px-4">Guardar</button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer th:replace="fragments/footer :: footer"></footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
